@@ -79,3 +79,32 @@ Alle Farben und Schriften stehen in `css/theme.css`, getrennt für hell und dunk
 | `js/github.js` | Zugriff auf das Repo `notizen` über die GitHub-API |
 | `sw.js` | Hält die App-Dateien für schnellen Start bereit |
 | `manifest.webmanifest`, `icons/` | Name und Symbol für die Installation |
+
+---
+
+# Kassenbuch
+
+Kassenbuch im Stil des gedruckten A5-Kassenbuchs, ein Blatt pro Monat. Läuft wie das Notepad auf GitHub Pages und speichert in dasselbe private Repo `notizen`.
+
+App-Adresse: https://bntysx.github.io/notepad-app/kassenbuch/
+
+## Einrichten
+
+- Am PC im selben Browser, in dem das Notepad verbunden ist: Das Kassenbuch übernimmt die Verbindung automatisch, kein neuer Token nötig.
+- Am iPhone: Adresse in Safari öffnen, Teilen → **Zum Home-Bildschirm**, App starten und den Token eintragen (derselbe Token wie beim Notepad).
+- Beim ersten Start fragt das Kassenbuch nach Unternehmen, erstem Monat und Anfangsbestand der Kassa. Sobald Buchungen erfasst sind, lassen sich erster Monat und Anfangsbestand nicht mehr ändern.
+
+## Wo die Daten liegen
+
+- Datei `.kassenbuch/kassenbuch.json` im Repo `notizen`. Der Ordner beginnt mit einem Punkt, deshalb taucht er im Notepad nicht auf.
+- Jede Buchung, jedes Storno, jede Notiz ist ein eigener Commit mit Datum, Uhrzeit und Gerät (PC/iPhone). Den Verlauf öffnet der Link „Verlauf auf GitHub“ unter dem Blatt.
+
+## Bedienung
+
+- **Buchung eintragen** oder auf eine leere Zeile tippen.
+- Auf eine Buchung tippen: Details, Erfassungszeitpunkt, **Stornieren**.
+- Buchungen werden nicht gelöscht oder geändert. Stornieren legt eine Gegenbuchung an, das Original bleibt lesbar.
+- Vortrag, laufender Saldo und Gesamtbetrag rechnen sich selbst. Fällt der Kassastand unter null, erscheint ein Hinweis.
+- Pfeile ‹ › oder Pfeiltasten: Monat wechseln. **CSV** lädt den Monat für Excel herunter, **Drucken** druckt das Blatt.
+- Ohne Netz bleiben neue Buchungen auf dem Gerät gespeichert („noch nicht gespeichert“) und werden beim nächsten Verbinden hochgeladen.
+- Tragen PC und iPhone gleichzeitig ein, gehen keine Buchungen verloren: Die App lädt den neuen Stand und hängt die eigenen Buchungen an.
